@@ -1,0 +1,39 @@
+<openbox_menu>
+	<menu id="root-menu">
+		<item label="term">
+			<action name="Execute" command="foot" />
+		</item>
+		<item label="firefox">
+			<action name="Execute" command="firefox" />
+		</item>
+		<menu id="websites" label="websites">
+			<item label="discord">
+				<action name="Execute" command="firefox https://discord.com/channels/@me" />
+			</item>
+			<item label="reddit">
+				<action name="Execute" command="firefox https://reddit.com" />
+			</item>
+			<item label="youtube">
+				<action name="Execute" command="firefox https://youtube.com" />
+			</item>
+		</menu>
+		<item label="kpaint">
+			<action name="Execute" command="kolourpaint" />
+		</item>
+		<item label="thunar">
+			<action name="Execute" command="thunar" />
+		</item>
+		<item label="vscode">
+			<action name="Execute" command="vscode" />
+		</item>
+
+		<separator />
+
+		<item label="reconf">
+			<action name="Reconfigure" />
+		</item>
+		<item label="quit">
+			<action name="Exit" />
+		</item>
+	</menu>
+</openbox_menu>

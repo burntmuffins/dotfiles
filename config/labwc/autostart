@@ -1,0 +1,9 @@
+#!/bin/sh
+
+#swaybg -m tile -i ~/Pictures/TARTAN3.png &
+swaybg -m fill -i ~/Pictures/gingham.jpg &
+#swaybg -c 101010 &
+qs -p .config/quickshell/pill.qml &
+#eww open tomato-win &
+#eww open tomato-clock &
+#wlclock --layer bottom --background-colour "#b22323" --clock-colour "#ffffff" --position "top-left" --border-size "0" --corner-radius 100 --margin 250 0 0 66 --size 120 --marking-width 2 --hand-width 2 &

@@ -1,0 +1,70 @@
+# this themerc is probably tainted with options
+# that don't actually work on labwc because i used
+# an existing theme as a template
+
+### Menu ###
+menu.border.width: 8
+menu.border.color: #2d2424
+menu.title.text.justify: center
+
+menu.title.bg: Solid Flat
+menu.title.bg.color: #2d2424
+menu.title.text.color: #fff7eb
+
+menu.items.bg.color: #483939
+menu.items.text.color: #fff7eb
+menu.items.disabled.text.color: #fff7eb
+
+menu.items.active.bg.color: #fff7eb
+menu.items.active.text.color:#483939
+
+menu.separator.color: #fff7eb
+menu.separator.width: 1
+menu.separator.padding.width: 10
+menu.separator.padding.height: 10
+
+
+### Window (global) ###
+border.width: 7
+window.label.text.justify: center
+window.titlebar.padding.height: 0
+window.titlebar.padding.width: 5
+window.button.spacing: 0
+window.button.width: 22
+window.button.height: 26
+
+
+### Active window ###
+window.active.border.color: #483939
+window.active.title.bg: Solid
+window.active.title.bg.color: #483939
+
+window.active.label.bg: #fff7eb
+window.active.label.text.color: #fff7eb
+
+window.active.button.*image.color: #fff7eb
+
+### Inactive windows ###
+window.inactive.border.color: #483939
+window.inactive.title.bg: Solid
+window.inactive.title.bg.color: #483939
+
+window.inactive.label.bg: #fff7eb
+window.inactive.label.text.color: #fff7eb
+
+window.inactive.button.*image.color: #fff7eb
+
+
+### On-Screen-Display ###
+osd.border.width: 7
+osd.border.color:  #2d2424
+
+osd.bg.color: #483939
+osd.bg.border.color: #fff7eb
+
+osd.label.bg: parentrelative
+osd.label.text.color: #fff7eb
+
+osd.hilight.bg: flat solid border
+osd.hilight.bg.color: #fff7eb
+osd.hilight.bg.border.color: #fff7eb
