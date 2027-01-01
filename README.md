@@ -1,4 +1,6 @@
 <img src="screenshot.png">
+<img src="screenshot2.png">
+<img src="screenshot3.png">
 - wm: labwc <br>
 - cursor theme: <a href="https://www.opendesktop.org/p/999849">HaikuHand</a> <br>
 - terminal: foot <br>
