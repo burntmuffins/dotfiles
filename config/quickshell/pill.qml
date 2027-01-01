@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Wayland
 //import Quickshell.Widgets
 
 /* good luck reading my code */
@@ -25,7 +26,7 @@ PanelWindow {
 
 	visible: true
 	implicitWidth: 335
-	implicitHeight: 36
+	implicitHeight: 38
 	aboveWindows: false
 	anchors.top: true
 	//anchors.left: true
@@ -81,8 +82,8 @@ PanelWindow {
 		anchors.top: parent.top
 		anchors.horizontalCenter: parent.horizontalCenter
 		//anchors.centerIn: parent
-		width: 200
-		height: 36
+		width: 220
+		height: 38
 		radius: height / 2
 		color: pill.colBg
 
@@ -147,7 +148,7 @@ PanelWindow {
 						PropertyAnimation {
 							target: statsMin
 							properties: "opacity"
-							duration: 150
+							duration: 100
 							easing.type: Easing.OutQuart
 						}
 					}
@@ -162,8 +163,10 @@ PanelWindow {
 						PropertyAnimation {
 							target: statsMax
 							properties: "opacity"
-							duration: 150
-							easing.type: Easing.InQuart
+							from: 0
+							to: 100
+							duration: 200
+							//easing.type: Easing.OutQuart
 						}
 					}
 				}
@@ -199,13 +202,13 @@ PanelWindow {
 
 				color: pill.colFg
 				font { family: pill.font; pixelSize: pill.fontSize; bold: false }
-				text: Qt.formatDateTime(new Date(), "hh:mm")
+				text: Qt.formatDateTime(new Date(), "hh:mm a")
 				Timer {
 					/* 1000ms (1 second) */
 					interval: 1000
 					running: true
 					repeat: true
-					onTriggered: clock.text = Qt.formatDateTime(new Date(), "hh:mm")
+					onTriggered: clock.text = Qt.formatDateTime(new Date(), "hh:mm a")
 				}
 			}
 
@@ -241,7 +244,7 @@ PanelWindow {
 			id: statsMax
 			anchors.centerIn: parent
 			spacing: 0
-			visible: true
+			visible: false
 			opacity: 0
 
 			Text {
