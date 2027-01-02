@@ -22,8 +22,11 @@ PanelWindow {
 	property string clockFmtMax: "hh:mm a"
 	property string dateFmtMin: "dd/MM/yyyy"
 
-	property var batterypercent: undefined
-	property var wifiSSID: undefined
+	property int batterypercent: undefined
+	property string batIcon: ""
+	property string isBatteryChargingOrNotCanYouTellMePlease: undefined
+	property string batCharging: ""
+	property string wifiSSID: undefined
 	property bool clickedOn: false
 
 	visible: true
@@ -48,9 +51,38 @@ PanelWindow {
 			onRead: data => {
 				if (!data) return
 				batterypercent = data
+
+				if (batterypercent <= 85)
+					batIcon = "";
+				else if (batterypercent <= 50)
+					batIcon = "";
+				else if (batterypercent <= 25)
+					batIcon = "";
+				else if (batterypercent <= 5)
+					batIcon = "";
+				else
+					batIcon = "";	
 			}
 		}
 	}
+
+	Process {
+		id: batChargeProc
+		running: true
+		command: [ "sh", "-c", "$HOME/.config/quickshell/scripts/batteryStatus.sh" ]
+		stdout: SplitParser {
+			onRead: data => {
+				if (!data) return
+
+				isBatteryChargingOrNotCanYouTellMePlease = data
+				if (isBatteryChargingOrNotCanYouTellMePlease == "on-line")
+					batCharging = "  󱐋";
+				else
+					batCharging = "";
+			}
+		}
+	}
+
 	Process {
 		id: wifiProc
 		running: true
@@ -63,7 +95,8 @@ PanelWindow {
 		}
 	}
 
-	/* keep running our scripts */
+	/* keep running our scripts and also change the battery icon
+	   depending on our battery percentage */
 	Timer {
 		/* 1000ms (1 second)*/
 		interval: 1000
@@ -72,6 +105,7 @@ PanelWindow {
 		onTriggered: {
 			batProc.running = true
 			wifiProc.running = true
+			batChargeProc.running = true
 		}
 	}
 
@@ -205,22 +239,6 @@ PanelWindow {
 			/* our divider */
 			Rectangle { width: 1; height: 12; color: pill.colDivider; Layout.leftMargin: 3; Layout.rightMargin: 3; }
 
-			/*Text {
-				id: battery
-
-				color: pill.colFg
-				font { family: pill.font; pixelSize: pill.fontSize; bold: false }
-				text: batterypercent
-			}
-			
-			Text {
-				id: batteryIcon
-
-				color: pill.colIcon
-				font { family: pill.font; pixelSize: pill.fontSize; bold: false }
-				text: ""
-			}*/
-
 			Text {
 				id: dateMin
 
@@ -236,6 +254,15 @@ PanelWindow {
 				}
 			}
 
+			Rectangle { width: 1; height: 12; color: pill.colDivider; Layout.leftMargin: 3; Layout.rightMargin: 3; }
+
+			Text {
+				id: batteryIcon
+
+				color: pill.colIcon
+				font { family: pill.font; pixelSize: pill.fontSize; bold: false }
+				text: batIcon + batCharging
+			}
 		}
 
 		/* pure bullshit!
@@ -288,7 +315,7 @@ PanelWindow {
 
 					color: pill.colIcon
 					font { family: pill.font; pixelSize: pill.fontSize; bold: false }
-					text: ""
+					text: batIcon + batCharging
 				}
 
 				Text {
@@ -296,7 +323,7 @@ PanelWindow {
 
 					color: pill.colIcon
 					font { family: pill.font; pixelSize: pill.fontSize; bold: false }
-					text: batterypercent
+					text: batterypercent + "%"
 				}
 
 				Rectangle { width: 1; height: 12; color: pill.colDivider; Layout.leftMargin: 3; Layout.rightMargin: 3; }

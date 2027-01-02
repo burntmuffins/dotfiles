@@ -3,8 +3,8 @@
 		<item label="term">
 			<action name="Execute" command="foot" />
 		</item>
-		<item label="firefox">
-			<action name="Execute" command="firefox" />
+		<item label="librewolf">
+			<action name="Execute" command="librewolf" />
 		</item>
 		<menu id="websites" label="websites">
 			<item label="discord">
