@@ -23,6 +23,12 @@
 		<item label="thunar">
 			<action name="Execute" command="thunar" />
 		</item>
+		<item label="azpainter">
+			<action name="Execute" command="azpainter" />
+		</item>
+		<item label="inkscape">
+			<action name="Execute" command="inkscape" />
+		</item>
 		<item label="vscode">
 			<action name="Execute" command="vscode" />
 		</item>

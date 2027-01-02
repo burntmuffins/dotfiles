@@ -1,7 +1,7 @@
 #!/bin/sh
 
-#swaybg -m tile -i ~/Pictures/TARTAN3.png &
-swaybg -m fill -i ~/Pictures/gingham.jpg &
+#swaybg -m tile -i ~/pictures/TARTAN3.png &
+swaybg -m fill -i ~/pictures/gingham.jpg &
 #swaybg -c 101010 &
 qs -p .config/quickshell/pill.qml &
 #eww open tomato-win &
